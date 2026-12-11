@@ -1,0 +1,386 @@
+.news-carousel {
+   /* Layout */
+   --nc-height: clamp(320px, 42vw, 520px);
+   --nc-radius: 14px;
+
+
+   /* Colors */
+   --nc-accent: #ff6a3d;            /* ember orange — ForgePoint accent */
+   --nc-accent-ink: #1a0d08;        /* text color sitting on the accent */
+   --nc-text: #f6f7fa;
+   --nc-text-dim: rgba(246, 247, 250, 0.78);
+
+
+   /* Overlay scrim (darkens the bottom so text stays legible) */
+   --nc-overlay: linear-gradient(
+       to top,
+       rgba(10, 12, 20, 0.94) 0%,
+       rgba(10, 12, 20, 0.72) 38%,
+       rgba(10, 12, 20, 0.18) 68%,
+       rgba(10, 12, 20, 0) 100%
+   );
+
+
+   /* Controls */
+   --nc-arrow-size: 48px;
+   --nc-arrow-gap: 12px;
+   --nc-arrow-bg: rgba(10, 12, 20, 0.45);
+   --nc-arrow-bg-hover: rgba(10, 12, 20, 0.75);
+
+
+   /* Motion */
+   --nc-fade-duration: 700ms;
+   --nc-autoplay-duration: 6000ms;   /* keep in sync with data-autoplay */
+
+
+   position: relative;
+   width: 100%;
+   height: var(--nc-height);
+   border-radius: var(--nc-radius);
+   overflow: hidden;
+   background: #0a0c14;             /* base behind images while they load */
+   isolation: isolate;              /* contain z-index for overlays */
+   -webkit-font-smoothing: antialiased;
+}
+
+
+/* Local box-sizing reset so the carousel is independent of site CSS */
+.news-carousel,
+.news-carousel *,
+.news-carousel *::before,
+.news-carousel *::after {
+   box-sizing: border-box;
+}
+
+
+.news-carousel ul,
+.news-carousel li {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+
+.news-carousel h2,
+.news-carousel p,
+.news-carousel a {
+   margin: 0;
+}
+
+
+/* ---- Track & slides (fade transition) ---- */
+
+
+.news-carousel__track {
+   position: absolute;
+   inset: 0;
+}
+
+
+.news-carousel__slide {
+   position: absolute;
+   inset: 0;
+   opacity: 0;
+   visibility: hidden;
+   transition:
+       opacity var(--nc-fade-duration) ease,
+       visibility 0s linear var(--nc-fade-duration);
+   pointer-events: none;
+}
+
+
+.news-carousel__slide.is-active {
+   opacity: 1;
+   visibility: visible;
+   transition: opacity var(--nc-fade-duration) ease, visibility 0s;
+   pointer-events: auto;
+   z-index: 1;
+}
+
+
+/* ---- Slide content ---- */
+
+
+.news-slide {
+   position: relative;
+   width: 100%;
+   height: 100%;
+   display: block;
+}
+
+
+/* Distinct gradient fallback per slide — shows through if the image 404s.
+  Once the user drops in real images these are invisible behind the photo. */
+.news-carousel__slide:nth-child(4n+1) { background: linear-gradient(135deg, #14253f 0%, #2a6f97 55%, #ffb703 100%); }
+.news-carousel__slide:nth-child(4n+2) { background: linear-gradient(135deg, #2b0a3d 0%, #6a0572 55%, #c73e6e 100%); }
+.news-carousel__slide:nth-child(4n+3) { background: linear-gradient(135deg, #0f2027 0%, #203a43 55%, #2c5364 100%); }
+.news-carousel__slide:nth-child(4n+4) { background: linear-gradient(135deg, #1a0a2e 0%, #3f0d6e 55%, #ff006e 100%); }
+
+
+.news-slide__img {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center;
+   display: block;
+}
+
+
+/* When an image fails to load, hide it so the gradient fallback shows. */
+.news-carousel__slide.is-img-broken .news-slide__img {
+   display: none;
+}
+
+
+/* ---- Overlay (category, headline, kicker, CTA) ---- */
+
+
+.news-slide__overlay {
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   padding: clamp(20px, 4vw, 56px);
+   padding-bottom: clamp(52px, 6vw, 72px);   /* clears the dots row */
+   background: var(--nc-overlay);
+   color: var(--nc-text);
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 10px;
+   max-width: 640px;
+}
+
+
+.news-slide__category {
+   display: inline-block;
+   align-self: flex-start;
+   background: var(--nc-accent);
+   color: var(--nc-accent-ink);
+   font-size: clamp(11px, 1.6vw, 13px);
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   padding: 5px 10px;
+   border-radius: 4px;
+   line-height: 1;
+}
+
+
+.news-slide__title {
+   font-size: clamp(22px, 4vw, 34px);
+   font-weight: 800;
+   line-height: 1.15;
+   letter-spacing: -0.01em;
+   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+
+.news-slide__kicker {
+   font-size: clamp(14px, 2vw, 17px);
+   line-height: 1.5;
+   color: var(--nc-text-dim);
+   max-width: 52ch;
+}
+
+
+.news-slide__cta {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   margin-top: 4px;
+   padding: 9px 16px;
+   border-radius: 6px;
+   background: rgba(255, 255, 255, 0.12);
+   color: var(--nc-text);
+   font-size: 14px;
+   font-weight: 600;
+   text-decoration: none;
+   border: 1px solid rgba(255, 255, 255, 0.22);
+   backdrop-filter: blur(2px);
+   transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+
+.news-slide__cta:hover,
+.news-slide__cta:focus-visible {
+   background: var(--nc-accent);
+   border-color: var(--nc-accent);
+   color: var(--nc-accent-ink);
+   transform: translateY(-1px);
+}
+
+
+.news-slide__cta:focus-visible {
+   outline: 2px solid var(--nc-text);
+   outline-offset: 2px;
+}
+
+
+/* ---- Arrows ---- */
+
+
+.news-carousel__arrow {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   width: var(--nc-arrow-size);
+   height: var(--nc-arrow-size);
+   display: grid;
+   place-items: center;
+   border: 1px solid rgba(255, 255, 255, 0.18);
+   border-radius: 50%;
+   background: var(--nc-arrow-bg);
+   color: var(--nc-text);
+   font-size: 22px;
+   line-height: 1;
+   cursor: pointer;
+   z-index: 3;
+   transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+   backdrop-filter: blur(3px);
+}
+
+
+.news-carousel__arrow:hover {
+   background: var(--nc-arrow-bg-hover);
+}
+
+
+.news-carousel__arrow:focus-visible {
+   outline: 2px solid var(--nc-accent);
+   outline-offset: 2px;
+}
+
+
+.news-carousel__arrow--prev { left: var(--nc-arrow-gap); }
+.news-carousel__arrow--next { right: var(--nc-arrow-gap); }
+
+
+.news-carousel__arrow:disabled {
+   opacity: 0.35;
+   cursor: not-allowed;
+}
+
+
+/* ---- Dots ---- */
+
+
+.news-carousel__dots {
+   position: absolute;
+   left: 50%;
+   bottom: 16px;
+   transform: translateX(-50%);
+   display: flex;
+   gap: 8px;
+   z-index: 3;
+}
+
+
+.news-carousel__dot {
+   width: 9px;
+   height: 9px;
+   padding: 0;
+   border: none;
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.45);
+   cursor: pointer;
+   transition: width 0.22s ease, background 0.22s ease;
+}
+
+
+.news-carousel__dot:hover { background: rgba(255, 255, 255, 0.75); }
+
+
+.news-carousel__dot.is-active {
+   width: 26px;
+   border-radius: 5px;
+   background: var(--nc-accent);
+}
+
+
+.news-carousel__dot:focus-visible {
+   outline: 2px solid var(--nc-text);
+   outline-offset: 2px;
+}
+
+
+/* ---- Autoplay progress bar ---- */
+
+
+.news-carousel__progress {
+   position: absolute;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 3px;
+   background: rgba(255, 255, 255, 0.12);
+   z-index: 4;
+}
+
+
+.news-carousel__progress-bar {
+   height: 100%;
+   width: 0;
+   background: var(--nc-accent);
+   animation: nc-progress var(--nc-autoplay-duration) linear forwards;
+   animation-play-state: var(--nc-play-state, running);
+}
+
+
+@keyframes nc-progress {
+   from { width: 0; }
+   to   { width: 100%; }
+}
+
+
+/* ---- Responsive tweaks ---- */
+
+
+@media (max-width: 640px) {
+   .news-carousel {
+       --nc-arrow-size: 38px;
+       --nc-arrow-gap: 8px;
+       --nc-radius: 0;            /* full-bleed on small screens */
+   }
+
+
+   .news-carousel__arrow {
+       font-size: 18px;
+   }
+
+
+   .news-slide__overlay {
+       max-width: 100%;
+   }
+}
+
+
+/* Hide custom controls on very tall portrait phones? No — keep them.
+  But hide progress bar + dots when there's only one slide (set by JS). */
+.news-carousel.is-single .news-carousel__arrow,
+.news-carousel.is-single .news-carousel__dots,
+.news-carousel.is-single .news-carousel__progress {
+   display: none;
+}
+
+
+/* ---- Reduced motion: instant transitions, no autoplay bar ---- */
+
+
+@media (prefers-reduced-motion: reduce) {
+   .news-carousel {
+       --nc-fade-duration: 1ms;
+   }
+   .news-carousel__progress,
+   .news-carousel__progress-bar {
+       display: none;
+   }
+   .news-slide__cta,
+   .news-carousel__arrow,
+   .news-carousel__dot {
+       transition: none;
+   }
+}
+

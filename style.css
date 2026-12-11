@@ -1,0 +1,178 @@
+body {
+    margin: 0;
+    background: #111;
+    color: #ddd;
+    font-family: Arial, sans-serif;
+}
+
+.banner-container {
+    width: 100%;
+    height: 670px;
+    overflow: hidden;
+}
+
+.banner {
+    width: 100%;
+
+    position: relative;
+    top: -180px;
+}
+
+.navbar {
+    position: fixed;
+
+    top: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #a60000;
+
+    border: 2px solid #8b0000;
+
+    border-radius: 12px;
+
+    padding: 12px 25px;
+
+    z-index: 9999;
+
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+.navbar a {
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+    
+    margin: 0 15px;
+
+    transition: 0.2s;
+}
+
+.navbar a:hover {
+    color: #ffcccc;
+}
+
+.logo-area img {
+    height: 60px;
+    width: auto;
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: #8b2e2e;
+    padding: 1rem;
+    border-radius: 8px;
+    width: auto;
+    height: 240px;
+    box-sizing: border-box;
+}
+
+.game-card img {
+    flex: 0 0 auto;
+    width: auto;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.game-card .card-text {
+    flex: 1 1 auto;
+    color: #f0f0f0;
+    font-size: 1rem;
+}
+
+.site-footer {
+    background-color: #0b0b0b;
+    border-top: 2px solid #a60000;
+    margin-top: 80px;
+    padding: 30px 0;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-company {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.footer-links {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.footer-links a {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-copyright {
+    font-size: 0.95rem;
+    color: #bbb;
+}
+
+/*.skull-secret {
+    display: block;
+    background-color: red;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 40px auto;
+
+    background-image: url("assets/skull-mask.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    opacity: 0.07;
+
+    transition: opacity 0.2s ease;
+}
+    */
+
+.skull-secret {
+ display: inline-block;
+
+ width: 40px;
+ height: 40px;
+
+ background-image: url("assets/skull-mask.png");
+ background-size: contain;
+ background-repeat: no-repeat;
+ background-position: center;
+
+ opacity: .15;
+
+ 
+
+ flex-shrink: 0;
+}
+
+.skull-secret:hover {
+    opacity: 0.2;
+}
+
+.section-heading-with-secret {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

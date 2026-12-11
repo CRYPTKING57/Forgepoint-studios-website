@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+   <title>ForgePoint.com — News</title>
+
+
+   <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+
+   <!-- Your existing site styles -->
+   <link rel="stylesheet" href="../style.css">
+   <!-- Carousel styles (scoped under .news-carousel — won't clash with style.css) -->
+   <link rel="stylesheet" href="../carousel.css">
+</head>
+
+
+<body>
+    <div class="logo-area">
+        <img src="../assets/logo.png" alt="Forgepoint Studios Logo">
+    </div>
+
+
+   <nav class="navbar">
+
+        <a href="../index.html">Home</a>
+        
+        <a href="index.html">News</a>
+        <!-- <a href="games.html">Games</a>
+
+        <a href="support.html">support</a> -->
+
+        <a href="../about/index.html">About</a>
+    </nav>
+
+
+   <header>
+       <!--
+         NEWS CAROUSEL — replaces the old <img class="banner">.
+         Keep your existing .banner-container wrapper; just swap its contents.
+         Each <li> is one news teaser: thumbnail + category + headline + 1-line kicker + Read more.
+         Drop your own images at assets/news-1.png ... news-4.png (or edit the src paths).
+         The first slide carries class="is-active" so it shows even before JS runs.
+       -->
+       <div class="banner-container">
+           <section class="news-carousel" id="news-carousel"
+                    data-autoplay="5000"
+                    aria-roledescription="carousel"
+                    aria-label="ForgePoint news highlights">
+
+
+               <ul class="news-carousel__track" role="list">
+
+
+                   <!-- SAMPLE teaser 1 — replace with your real article -->
+                   <li class="news-carousel__slide is-active" role="group" aria-roledescription="slide">
+                       <article class="news-slide">
+                           <img class="news-slide__img" src="../assets/project-zero.png" alt="" loading="eager" decoding="async">
+                           <div class="news-slide__overlay">
+                               <span class="news-slide__category">Announcement</span>
+                               <h2 class="news-slide__title">Project: Zero revealed</h2>
+                               <p class="news-slide__kicker">Our first Horror Game has begun public development — here's the rundown on it</p>
+                               <a class="news-slide__cta" href="project-zero.html">Read more</a>
+                           </div>
+                       </article>
+                   </li>
+
+
+                   <!-- SAMPLE teaser 2 — replace with your real article 
+                   <li class="news-carousel__slide" role="group" aria-roledescription="slide">
+                       <article class="news-slide">
+                           <img class="news-slide__img" src="placeholder" alt="" loading="lazy" decoding="async">
+                           <div class="news-slide__overlay">
+                               <span class="news-slide__category">Update</span>
+                               <h2 class="news-slide__title">lorem ipsum</h2>
+                               <p class="news-slide__kicker">lorem ipsum</p>
+                               <a class="news-slide__cta" href="news/ironbound-2-0.html">Read more</a>
+                           </div>
+                       </article>
+                   </li>-->
+
+
+                   <!-- SAMPLE teaser 3 — replace with your real article -->
+                   <li class="news-carousel__slide" role="group" aria-roledescription="slide">
+                       <article class="news-slide">
+                           <img class="news-slide__img" src="../assets/banner.png" alt="" loading="lazy" decoding="async">
+                           <div class="news-slide__overlay">
+                               <span class="news-slide__category">Studio</span>
+                               <h2 class="news-slide__title">ForgePoint is here!</h2>
+                               <p class="news-slide__kicker">ForgePoint studios is now officially announced!! check out what we're working on!!</p>
+                               <a class="news-slide__cta" href="news/austin-studio.html">Read more</a>
+                           </div>
+                       </article>
+                   </li>
+
+
+                   <!-- SAMPLE teaser 4 — replace with your real article
+                   <li class="news-carousel__slide" role="group" aria-roledescription="slide">
+                       <article class="news-slide">
+                           <img class="news-slide__img" src="assets/news-4.png" alt="" loading="lazy" decoding="async">
+                           <div class="news-slide__overlay">
+                               <span class="news-slide__category">Community</span>
+                               <h2 class="news-slide__title">Winter Championship 2026</h2>
+                               <p class="news-slide__kicker">Register now for our annual Ironbound tournament — a $50,000 prize pool awaits.</p>
+                               <a class="news-slide__cta" href="news/winter-championship.html">Read more</a>
+                           </div>
+                       </article>
+                   </li> -->
+
+
+               </ul>
+
+
+               <!-- Arrows, dots and the autoplay progress bar are created by carousel.js.
+                    You only write the slides above. -->
+           </section>
+       </div>
+   </header>
+
+
+   <main>
+       <!-- Your full news article list goes here, below the carousel.
+            This sample list shows how it flows; replace with your real articles. -->
+
+
+       <h1 class="page-title">Latest News</h1>
+
+
+       <section class="news-list">
+
+
+           <article class="news-card">
+               <!-- <img class="news-card__thumb" src="../assets/project-zero.png" alt=""> -->
+               <div class="news-card__body">
+                    
+
+
+                    <!--<div class="game-card">
+                        <img class="game-card__img" src="../assets/project-zero.png" alt="">
+                        <span class="news-slide__category">Announcement</span>
+                                
+                        
+
+                        <h2 class="game-card">Project: Zero Revealed!!!</h2>
+
+                        <p class="game-card">An indie horror game set on an oil rig in the middle of the ocean, read on for some pre game lore and story</p>
+                        <a class="news-card__link" href="project-zero.html">Read more →</a>
+                    </div>-->
+                <div class="game-card">
+
+    <img class="game-card__img"
+         src="../assets/project-zero.png"
+         alt="Project Zero">
+
+    <div class="card-text">
+
+        <span class="news-slide__category">
+            Announcement
+        </span>
+
+        <h2>Project: Zero Revealed!!!</h2>
+
+        <p>
+            An indie horror game set on an oil rig in the middle of
+            the ocean. Read on for some pre-game lore and story.
+        </p>
+
+        <a class="news-card__link"
+           href="project-zero.html">
+            Read More →
+        </a>
+                    
+                   
+               </div>
+           </article>
+
+
+           <!--<article class="news-card">
+               <img class="news-card__thumb" src="../assets/news-2.png" alt="">
+               <div class="news-card__body">
+                   <span class="news-card__meta">Update · Nov 22, 2026</span>
+                   <h2 class="news-card__title">Patch 2.0: The Shattered Realm</h2>
+                   <p class="news-card__excerpt">Ironbound's largest update yet — a brand-new endgame realm, two world bosses, rebalanced classes, and cross-play across PC and console.</p>
+                   <a class="news-card__link" href="news/ironbound-2-0.html">Read more →</a>
+               </div>
+           </article>
+
+
+             <article class="news-card">
+               <img class="news-card__thumb" src="assets/news-3.png" alt="">
+               <div class="news-card__body">
+                   <span class="news-card__meta">Studio · Nov 10, 2026</span>
+                   <h2 class="news-card__title">ForgePoint opens a second studio</h2>
+                   <p class="news-card__excerpt">We're thrilled to open a new studio in Austin, Texas, dedicated to narrative-driven experiences. Meet the founding team and see what they're working on.</p>
+                   <a class="news-card__link" href="news/austin-studio.html">Read more →</a>
+               </div>
+           </article>
+
+
+           <article class="news-card">
+               <img class="news-card__thumb" src="assets/news-4.png" alt="">
+               <div class="news-card__body">
+                   <span class="news-card__meta">Community · Oct 28, 2026</span>
+                   <h2 class="news-card__title">Winter Championship 2026</h2>
+                   <p class="news-card__excerpt">Registration is open for our annual Ironbound competitive event. Solo and team brackets, a $50,000 prize pool, and a live finals stream in February.</p>
+                   <a class="news-card__link" href="news/winter-championship.html">Read more →</a>
+               </div>
+           </article> -->
+
+
+       </section>
+   </main>
+
+
+   <!-- Carousel behavior (vanilla JS, no dependencies) -->
+   <script src="../carousel.js" defer></script>
+
+   <footer class="site-footer">
+    <div class="footer-content">
+
+        <div class="footer-company">
+            ForgePoint Studios.
+        </div>
+
+        <div class="footer-links">
+            <a href="../privacy-policy.html">Privacy Policy</a>
+            <span>|</span>
+            <a href="../terms-of-use.html">Terms of Use</a>
+        </div>
+
+        <div class="footer-copyright">
+            &copy; 2027 ForgePoint Studios
+        </div>
+
+    </div>
+</footer>
+</body>
+
+
+</html>
+
